@@ -36,6 +36,41 @@
     }));
   }
 
+  function renderStandings() {
+    const body = document.getElementById('standings-body');
+    if (!body) return;
+
+    body.replaceChildren(...ranked.map((book, index) => {
+      const row = document.createElement('tr');
+
+      row.append(el('td', 'num', String(index + 1)));
+
+      const title = document.createElement('th');
+      title.scope = 'row';
+      const link = el('a', 'standings__link', book.title);
+      link.href = `book.html?id=${encodeURIComponent(book.slug)}`;
+      title.append(link, el('span', 'standings__author', `${book.author} · ${book.year}`));
+      row.append(title);
+
+      row.append(el('td', 'num smq', String(book.smq)));
+
+      const barCell = document.createElement('td');
+      const track = el('div', 'bar');
+      const fill = el('div', 'bar__fill');
+      fill.style.setProperty('--fill', `${book.smq}%`);
+      track.append(fill);
+      barCell.append(track);
+      row.append(barCell);
+
+      const rulingCell = document.createElement('td');
+      rulingCell.append(el('span', `chip chip--${rulingModifier(book.ruling)}`, book.ruling));
+      row.append(rulingCell);
+
+      return row;
+    }));
+  }
+
   renderMeta();
   renderPending();
+  renderStandings();
 })();

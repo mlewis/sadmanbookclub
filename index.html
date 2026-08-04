@@ -27,6 +27,25 @@
     <h2 class="section__heading" id="pending-heading">Currently Under Review</h2>
     <div id="pending"></div>
   </section>
+
+  <section class="section" aria-labelledby="standings-heading">
+    <h2 class="section__heading" id="standings-heading">The Standings</h2>
+    <div class="scroll-x">
+      <table class="standings">
+        <caption class="visually-hidden">Volumes reviewed, ranked by Sad Man Quotient, with premise adherence ruling.</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="num">#</th>
+            <th scope="col">Volume</th>
+            <th scope="col" class="num">SMQ</th>
+            <th scope="col"><span class="visually-hidden">Relative score</span></th>
+            <th scope="col">Ruling</th>
+          </tr>
+        </thead>
+        <tbody id="standings-body"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <footer class="colophon">
