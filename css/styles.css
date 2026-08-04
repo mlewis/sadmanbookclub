@@ -216,3 +216,63 @@ a:focus-visible, :focus-visible {
 }
 
 .is-revealed .bar__fill { transform: scaleX(1); }
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.rail {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+
+.rail p { margin: 0 0 var(--space-4); }
+
+.chart { display: block; width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+
+.chart__grid { stroke: var(--rule); stroke-width: 1; }
+.chart__axis { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.chart__quadrant {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chart__quadrant--empty { fill: var(--rule-strong); }
+
+.chart__axis-label {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.chart__point circle { fill: var(--ink); }
+.chart__point text {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.chart__point {
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-out-expo);
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+.is-revealed .chart__point { opacity: 1; }
+
+@media (max-width: 60rem) {
+  .field { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+}
+
+.rail__alert { color: var(--ink); border-left: 2px solid var(--rule-strong); padding-left: var(--space-3); }
