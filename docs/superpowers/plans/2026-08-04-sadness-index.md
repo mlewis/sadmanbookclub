@@ -1992,6 +1992,10 @@ Add `wireReveal();` as the last line of the call block.
 Append to `css/styles.css`:
 
 ```css
+/* The Field is the page's dominant figure: let its chart outgrow the default .chart cap.
+   Bounded by 100% so it can never cause horizontal page overflow. */
+.section--bleed .chart { max-width: min(38rem, 100%); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
