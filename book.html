@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record — The Sadness Index</title>
+<link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="filing">
+  <p class="masthead__club"><a href="index.html">Sad Man Book Club — The Sadness Index</a></p>
+  <h1 class="masthead__title" id="record-title">—</h1>
+  <p class="record__byline" id="record-byline"></p>
+  <dl class="masthead__meta">
+    <div><dt>SMQ</dt><dd class="num smq" id="record-smq">—</dd></div>
+    <div><dt>Field mean</dt><dd class="num" id="record-mean">—</dd></div>
+    <div><dt>Subject</dt><dd class="record__subject" id="record-subject">—</dd></div>
+    <div><dt>Ruling</dt><dd id="record-ruling">—</dd></div>
+  </dl>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="assessment-heading">
+    <h2 class="section__heading" id="assessment-heading">Assessment</h2>
+    <div class="field">
+      <div class="scroll-x">
+        <table class="standings axis-table">
+          <caption class="visually-hidden">Axis scores and committee notes for this volume.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Axis</th>
+              <th scope="col" class="num">Score</th>
+              <th scope="col"><span class="visually-hidden">Relative score</span></th>
+              <th scope="col">Committee note</th>
+            </tr>
+          </thead>
+          <tbody id="axis-body"></tbody>
+        </table>
+      </div>
+      <aside class="rail">
+        <div id="record-radar"></div>
+        <p id="record-ruling-text"></p>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="record-nav" aria-label="Adjacent records">
+    <a id="nav-prev" hidden></a>
+    <a id="nav-next" hidden></a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p><a href="index.html">Return to the index.</a> Scores assigned by the committee. Rulings are final.</p>
+</footer>
+
+<script src="data/books.js"></script>
+<script src="js/smq.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/dom.js"></script>
+<script src="js/book.js"></script>
+</body>
+</html>

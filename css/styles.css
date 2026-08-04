@@ -374,3 +374,27 @@ a:focus-visible, :focus-visible {
 @media (max-width: 40rem) {
   .rulings > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 }
+
+.filing { padding: var(--space-12) 0 var(--space-8); border-bottom: 2px solid var(--ink); }
+.filing .masthead__title { font-size: var(--text-xl); text-transform: none; letter-spacing: -0.025em; }
+.record__subject { font-size: var(--text-base); }
+
+.axis-table td, .axis-table th { font-size: var(--text-sm); }
+.axis-table .bar { min-width: 4rem; }
+.axis-table .note { color: var(--ink-muted); max-width: 34ch; }
+.axis-table .inverted { color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--text-xs); }
+
+.record-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-top: var(--space-section);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.not-found { max-width: var(--measure); padding: var(--space-12) 0; }
+
+.radar-figure { display: block; width: 100%; max-width: 9rem; height: auto; margin-bottom: var(--space-4); }
