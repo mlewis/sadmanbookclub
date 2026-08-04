@@ -80,6 +80,14 @@ test('quadrantOf splits at five on lachrymosity and verbal output', () => {
   assert.equal(SMQ.quadrantOf({ ...flat(0), lachrymosity: 1, verbal: 1 }), 'dry-silent');
 });
 
+test('a score of exactly five is assigned downward on both axes', () => {
+  // The published methodology states ties are assigned downward. This is the
+  // boundary the strict > comparison in quadrantOf actually implements.
+  assert.equal(SMQ.quadrantOf({ ...flat(0), lachrymosity: 5, verbal: 5 }), 'dry-silent');
+  assert.equal(SMQ.quadrantOf({ ...flat(0), lachrymosity: 6, verbal: 5 }), 'cries-silent');
+  assert.equal(SMQ.quadrantOf({ ...flat(0), lachrymosity: 5, verbal: 6 }), 'dry-verbose');
+});
+
 test('the Dry, Silent quadrant is still unoccupied', () => {
   const occupied = BOOKS
     .filter((book) => book.scores !== null)

@@ -424,3 +424,8 @@ a:focus-visible, :focus-visible {
   .axis-table .note { max-width: none; }
   .record-nav { flex-direction: column; }
 }
+
+.quadrant-list { margin: var(--space-6) 0 0; font-size: var(--text-xs); }
+.quadrant-list > div { padding: var(--space-2) 0; border-top: 1px solid var(--rule); }
+.quadrant-list dt { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.quadrant-list dd { margin: var(--space-1) 0 0; color: var(--ink); }

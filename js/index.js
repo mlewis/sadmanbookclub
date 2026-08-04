@@ -109,7 +109,7 @@
       const flip = x > mid;
       const labelX = flip ? x - 10 : x + 10;
       const anchor = flip ? 'end' : 'start';
-      return `<g class="chart__point" style="--i:${index}">` +
+      return `<g class="chart__point">` +
         `<circle cx="${x}" cy="${y}" r="4.5"/>` +
         `<text x="${labelX}" y="${y + 3.5}" text-anchor="${anchor}">${CHARTS.escapeHTML(book.title)}</text>` +
         '</g>';
@@ -124,9 +124,28 @@
       grid + crosshair + quadrants + labels + points +
       '</svg>';
 
+    // Set the stagger index via CSSOM: an inline style attribute in the markup string
+    // would be blocked by the production CSP's style-src directive.
+    mount.querySelectorAll('.chart__point').forEach((point, index) => {
+      point.style.setProperty('--i', String(index));
+    });
+
+    // The scatter is aria-hidden, so publish its occupancy as real text.
+    const rail = mount.closest('.field').querySelector('.rail');
+    const occupancy = el('dl', 'quadrant-list');
+    SMQ.QUADRANTS.forEach((quadrant) => {
+      const volumes = ranked.filter((book) => SMQ.quadrantOf(book.scores) === quadrant.key);
+      const group = document.createElement('div');
+      group.append(
+        el('dt', null, volumes.length && quadrant.note ? `${quadrant.label} — ${quadrant.note}` : quadrant.label),
+        el('dd', null, volumes.length ? volumes.map((book) => book.title).join('; ') : 'No volumes.'),
+      );
+      occupancy.append(group);
+    });
+    rail.append(occupancy);
+
     const emptyQuadrants = SMQ.QUADRANTS.filter((q) => !occupied.has(q.key) && q.note);
     if (emptyQuadrants.length > 0) {
-      const rail = mount.closest('.field').querySelector('.rail');
       emptyQuadrants.forEach((quadrant) => {
         rail.append(el('p', 'rail__alert', `${quadrant.label}. ${quadrant.note}`));
       });
