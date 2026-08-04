@@ -167,9 +167,66 @@
     }));
   }
 
+  function renderAdherence() {
+    const tally = document.getElementById('tally');
+    if (tally) {
+      const violations = ranked.filter((b) => b.ruling === 'PREMISE VIOLATION').length;
+      tally.replaceChildren(
+        document.createTextNode(`${ranked.length} volumes reviewed · `),
+        el('b', null, `${violations} premise violation${violations === 1 ? '' : 's'}`),
+        document.createTextNode(' · confidence in the premise: declining'),
+      );
+    }
+
+    const mount = document.getElementById('adherence');
+    if (!mount) return;
+
+    mount.replaceChildren(...ranked.map((book) => {
+      const group = document.createElement('div');
+      const term = document.createElement('dt');
+      term.append(
+        document.createTextNode(book.title),
+        el('span', `chip chip--${rulingModifier(book.ruling)}`, book.ruling),
+      );
+      group.append(term, el('dd', null, book.rulingText));
+      return group;
+    }));
+  }
+
+  function renderMethodology() {
+    const weights = document.getElementById('weights-body');
+    if (weights) {
+      weights.replaceChildren(...SMQ.AXES.map((axis, index) => {
+        const row = document.createElement('tr');
+        row.append(el('td', 'num', String(index + 1)));
+
+        const name = document.createElement('th');
+        name.scope = 'row';
+        name.append(document.createTextNode(axis.label));
+        if (axis.inverted) name.append(el('span', 'standings__author', 'Inverted'));
+        row.append(name);
+
+        row.append(el('td', null, axis.measures));
+        row.append(el('td', 'num', axis.weight.toFixed(2)));
+        return row;
+      }));
+    }
+
+    const revisions = document.getElementById('revisions');
+    if (!revisions) return;
+
+    revisions.replaceChildren(...SMQ.REVISIONS.map((revision) => {
+      const item = document.createElement('li');
+      item.append(el('b', null, revision.version), el('span', null, revision.text));
+      return item;
+    }));
+  }
+
   renderMeta();
   renderPending();
   renderStandings();
   renderScatter();
   renderRadars();
+  renderAdherence();
+  renderMethodology();
 })();
