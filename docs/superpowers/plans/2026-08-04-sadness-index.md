@@ -149,7 +149,7 @@ test('committee copy contains no exclamation marks', () => {
 
 - [ ] **Step 3: Run the test to verify it fails**
 
-Run: `node --test tests/`
+Run: `node --test`
 Expected: FAIL — `Cannot find module '../data/books.js'`
 
 - [ ] **Step 4: Write the data file**
@@ -270,7 +270,7 @@ else globalThis.DATA = EXPORTS;
 
 - [ ] **Step 5: Run the test to verify it passes**
 
-Run: `node --test tests/`
+Run: `node --test`
 Expected: PASS — 7 tests passing, 0 failing.
 
 - [ ] **Step 6: Commit**
@@ -487,7 +487,7 @@ else globalThis.SMQ = EXPORTS;
 
 - [ ] **Step 4: Run the test to verify it passes**
 
-Run: `node --test tests/`
+Run: `node --test`
 Expected: PASS — 19 tests passing, 0 failing.
 
 - [ ] **Step 5: Commit**
@@ -1194,7 +1194,7 @@ else globalThis.CHARTS = EXPORTS;
 
 - [ ] **Step 4: Run the test to verify it passes**
 
-Run: `node --test tests/`
+Run: `node --test`
 Expected: PASS — 29 tests passing, 0 failing.
 
 - [ ] **Step 5: Commit**
@@ -2022,7 +2022,7 @@ Then verify:
 
 - [ ] **Step 4: Run the full test suite**
 
-Run: `node --test tests/`
+Run: `node --test`
 Expected: PASS — 29 tests passing, 0 failing.
 
 - [ ] **Step 5: Add the deploy configuration**
@@ -2086,7 +2086,7 @@ Open `index.html` in a browser. There is no build step and no dependencies.
 
 ## Tests
 
-    node --test tests/
+    node --test
 
 Covers the scoring engine, chart geometry, and the structural integrity of `data/books.js`.
 
