@@ -223,7 +223,7 @@
   }
 
   function wireReveal() {
-    const targets = document.querySelectorAll('.section');
+    const targets = Array.from(document.querySelectorAll('.section'));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduced || !('IntersectionObserver' in window)) {
@@ -231,15 +231,33 @@
       return;
     }
 
+    const pending = new Set(targets);
+
+    function reveal(target) {
+      target.classList.add('is-revealed');
+      pending.delete(target);
+      observer.unobserve(target);
+    }
+
+    // A jump-scroll (End key, anchor link, restored scroll position) can carry a section
+    // from below the viewport to above it without it ever being intersecting when a
+    // callback runs, which would leave its bars and points invisible forever. Any
+    // callback is a cue to sweep up whatever the jump skipped past.
+    function sweep() {
+      Array.from(pending).forEach((target) => {
+        if (target.getBoundingClientRect().top < window.innerHeight) reveal(target);
+      });
+    }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-revealed');
-        observer.unobserve(entry.target);
+        if (entry.isIntersecting && pending.has(entry.target)) reveal(entry.target);
       });
+      sweep();
     }, { rootMargin: '0px 0px -10% 0px' });
 
     targets.forEach((target) => observer.observe(target));
+    window.addEventListener('load', sweep, { once: true });
   }
 
   renderMeta();
