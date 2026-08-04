@@ -65,6 +65,11 @@ test('rankBooks does not mutate the input array', () => {
   assert.deepEqual(BOOKS.map((book) => book.title), before);
 });
 
+test('withSMQ copies rather than annotating the original book objects', () => {
+  SMQ.rankBooks(BOOKS);
+  assert.ok(BOOKS.every((book) => !('smq' in book)), 'smq leaked onto a source book object');
+});
+
 test('fieldMean rounds the mean SMQ of reviewed volumes', () => {
   assert.equal(SMQ.fieldMean(BOOKS), 54);
 });

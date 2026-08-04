@@ -1,5 +1,5 @@
 (function () {
-  const { el, setText, rulingModifier } = DOM;
+  const { el, setText, rulingModifier, bar } = DOM;
 
   const ranked = SMQ.rankBooks(DATA.BOOKS);
   const slug = new URLSearchParams(window.location.search).get('id');
@@ -32,17 +32,13 @@
     const name = document.createElement('th');
     name.scope = 'row';
     name.append(document.createTextNode(axis.label));
-    if (axis.inverted) name.append(el('span', 'inverted', ' Inverted'));
+    if (axis.inverted) name.append(el('span', 'inverted', 'Inverted'));
     row.append(name);
 
     row.append(el('td', 'num', String(book.scores[axis.key])));
 
     const barCell = document.createElement('td');
-    const track = el('div', 'bar');
-    const fill = el('div', 'bar__fill');
-    fill.style.setProperty('--fill', `${SMQ.effectiveScore(axis, book.scores[axis.key]) * 10}%`);
-    track.append(fill);
-    barCell.append(track);
+    barCell.append(bar(SMQ.effectiveScore(axis, book.scores[axis.key]) * 10));
     row.append(barCell);
 
     row.append(el('td', 'note', book.notes[axis.key]));
@@ -53,7 +49,7 @@
   const o = CHARTS.RADAR;
   const shape = CHARTS.polygonPoints(CHARTS.radarPoints(book.scores));
   radarMount.innerHTML =
-    `<svg class="radar-figure" viewBox="0 0 ${o.size} ${o.size}" role="img" aria-hidden="true" focusable="false">` +
+    `<svg class="radar-figure" viewBox="0 0 ${o.size} ${o.size}" aria-hidden="true" focusable="false">` +
     `<circle cx="${o.cx}" cy="${o.cy}" r="${o.radius}" class="radar__web"/>` +
     `<polygon class="radar__shape" points="${shape}"/>` +
     '</svg>';

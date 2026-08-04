@@ -15,7 +15,15 @@
     return ruling.toLowerCase().replace(/\s+/g, '-');
   }
 
-  const EXPORTS = { el, setText, rulingModifier };
+  function bar(percent) {
+    const track = el('div', 'bar');
+    const fill = el('div', 'bar__fill');
+    fill.style.setProperty('--fill', `${percent}%`);
+    track.append(fill);
+    return track;
+  }
+
+  const EXPORTS = { el, setText, rulingModifier, bar };
   if (typeof module === 'object' && module.exports) module.exports = EXPORTS;
   else globalThis.DOM = EXPORTS;
 })();

@@ -1,5 +1,5 @@
 (function () {
-  const { el, setText, rulingModifier } = DOM;
+  const { el, setText, rulingModifier, bar } = DOM;
 
   const books = DATA.BOOKS;
   const ranked = SMQ.rankBooks(books);
@@ -55,11 +55,7 @@
       row.append(el('td', 'num smq', String(book.smq)));
 
       const barCell = document.createElement('td');
-      const track = el('div', 'bar');
-      const fill = el('div', 'bar__fill');
-      fill.style.setProperty('--fill', `${book.smq}%`);
-      track.append(fill);
-      barCell.append(track);
+      barCell.append(bar(book.smq));
       row.append(barCell);
 
       const rulingCell = document.createElement('td');
@@ -120,7 +116,7 @@
       `<text class="chart__axis-label" x="12" y="${o.padding}" transform="rotate(-90 12 ${o.padding})" text-anchor="end">Verbal Output →</text>`;
 
     mount.innerHTML =
-      `<svg class="chart" viewBox="0 0 ${o.size} ${o.size}" role="img" aria-hidden="true" focusable="false">` +
+      `<svg class="chart" viewBox="0 0 ${o.size} ${o.size}" aria-hidden="true" focusable="false">` +
       grid + crosshair + quadrants + labels + points +
       '</svg>';
 
@@ -171,7 +167,7 @@
       const shape = CHARTS.polygonPoints(CHARTS.radarPoints(book.scores));
       const figure = document.createElement('div');
       figure.innerHTML =
-        `<svg viewBox="0 0 ${o.size} ${o.size}" role="img" aria-hidden="true" focusable="false">` +
+        `<svg viewBox="0 0 ${o.size} ${o.size}" aria-hidden="true" focusable="false">` +
         web + spokes + `<polygon class="radar__shape" points="${shape}"/>` +
         '</svg>';
       link.append(figure.firstChild);
@@ -222,7 +218,7 @@
         const name = document.createElement('th');
         name.scope = 'row';
         name.append(document.createTextNode(axis.label));
-        if (axis.inverted) name.append(el('span', 'standings__author', 'Inverted'));
+        if (axis.inverted) name.append(el('span', 'inverted', 'Inverted'));
         row.append(name);
 
         row.append(el('td', null, axis.measures));

@@ -27,7 +27,7 @@ a:focus-visible, :focus-visible {
   outline-offset: 3px;
 }
 
-.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px;
@@ -248,7 +248,7 @@ a:focus-visible, :focus-visible {
   text-transform: uppercase;
 }
 
-.chart__quadrant--empty { fill: var(--rule-strong); }
+.chart__quadrant--empty { fill: var(--ink-muted); }
 
 .chart__axis-label {
   fill: var(--ink-muted);
@@ -384,7 +384,13 @@ a:focus-visible, :focus-visible {
 .axis-table td, .axis-table th { font-size: var(--text-sm); }
 .axis-table .bar { min-width: 4rem; }
 .axis-table .note { color: var(--ink-muted); max-width: 34ch; }
-.axis-table .inverted { color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--text-xs); }
+.inverted {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
 
 .record-nav {
   display: flex;
@@ -396,6 +402,9 @@ a:focus-visible, :focus-visible {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
 }
+
+/* Keeps the forward link on the right when it is the only one shown. */
+#nav-next { margin-inline-start: auto; }
 
 .not-found { max-width: var(--measure); padding: var(--space-12) 0; }
 

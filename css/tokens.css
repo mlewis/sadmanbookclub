@@ -7,7 +7,6 @@
   --ink-muted: oklch(50% 0.012 60);
   --rule: oklch(83% 0.010 75);
   --rule-strong: oklch(62% 0.012 75);
-  --slate: oklch(60% 0.020 250);
   --alarm: oklch(52% 0.20 27);
 
   --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
@@ -33,7 +32,6 @@
   --measure: 60ch;
 
   --duration: 600ms;
-  --duration-fast: 160ms;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -45,7 +43,6 @@
     --ink-muted: oklch(68% 0.014 240);
     --rule: oklch(33% 0.014 250);
     --rule-strong: oklch(52% 0.016 250);
-    --slate: oklch(60% 0.030 240);
     --alarm: oklch(70% 0.19 27);
   }
 }
