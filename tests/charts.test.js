@@ -60,3 +60,23 @@ test('polygonPoints formats an SVG points attribute', () => {
 test('escapeHTML neutralises markup characters', () => {
   assert.equal(CHARTS.escapeHTML('<script>&"\''), '&lt;script&gt;&amp;&quot;&#39;');
 });
+
+test('radarRingPoints returns one point per axis at the full radius', () => {
+  const ring = CHARTS.radarRingPoints(1);
+  assert.equal(ring.length, 8);
+  assert.deepEqual(ring[0], { x: 60, y: 14 });
+});
+
+test('radarRingPoints scales the ring toward the centre', () => {
+  const ring = CHARTS.radarRingPoints(0.5);
+  assert.deepEqual(ring[0], { x: 60, y: 37 });
+});
+
+test('radarRingPoints at full scale matches a maximum-sadness radarPoints shape', () => {
+  // Every axis at its saddest: 10 for normal axes, 0 for the two inverted ones.
+  const saddest = {
+    lachrymosity: 10, rurality: 10, substance: 10, athleticism: 10,
+    maternal: 10, verbal: 0, chronological: 0, hydrological: 10,
+  };
+  assert.deepEqual(CHARTS.radarPoints(saddest), CHARTS.radarRingPoints(1));
+});
