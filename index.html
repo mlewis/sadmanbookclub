@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sadness Index — Sad Man Book Club</title>
+<meta name="description" content="An index of male sadness in contemporary and canonical fiction, scored against a fixed rubric by the committee.">
+<link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="masthead__club">Sad Man Book Club</p>
+  <h1 class="masthead__title">The Sadness Index</h1>
+  <p class="masthead__standfirst">An index of male sadness in contemporary and canonical fiction, scored against a fixed rubric by the committee.</p>
+  <dl class="masthead__meta">
+    <div><dt>Volumes reviewed</dt><dd class="num" id="meta-volumes">—</dd></div>
+    <div><dt>Premise violations</dt><dd class="num" id="meta-violations">—</dd></div>
+    <div><dt>Field mean SMQ</dt><dd class="num" id="meta-mean">—</dd></div>
+    <div><dt>Rubric</dt><dd class="num" id="meta-rubric">—</dd></div>
+  </dl>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="pending-heading">
+    <h2 class="section__heading" id="pending-heading">Currently Under Review</h2>
+    <div id="pending"></div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>Sad Man Book Club. Scores assigned by the committee. Rulings are final.</p>
+</footer>
+
+<script src="data/books.js"></script>
+<script src="js/smq.js"></script>
+<script src="js/dom.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

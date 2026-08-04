@@ -1,0 +1,163 @@
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 var(--space-6);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body > * { max-width: var(--page-max); margin-inline: auto; }
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:focus-visible, :focus-visible {
+  outline: 2px solid var(--alarm);
+  outline-offset: 3px;
+}
+
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Masthead */
+
+.masthead { padding: var(--space-12) 0 var(--space-8); border-bottom: 2px solid var(--ink); }
+
+.masthead__club {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.masthead__title {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-masthead);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.masthead__standfirst {
+  max-width: var(--measure);
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-lg);
+  color: var(--ink-muted);
+}
+
+.masthead__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-6);
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.masthead__meta dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.masthead__meta dd {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
+}
+
+/* Sections */
+
+.section { padding: var(--space-section) 0 0; }
+
+.section__heading {
+  margin: 0 0 var(--space-6);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Chips */
+
+.chip {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chip--premise-violation { color: var(--alarm); }
+.chip--pending, .chip--partial { color: var(--ink-muted); }
+
+/* Pending record */
+
+.record--pending { border: 1px solid var(--rule-strong); padding: var(--space-6); }
+.record__title { margin: 0; font-size: var(--text-xl); letter-spacing: -0.02em; }
+.record__byline, .record__ruling { margin: var(--space-2) 0 0; color: var(--ink-muted); }
+.record__ruling { max-width: var(--measure); }
+.record--pending .chip { margin-top: var(--space-4); }
+
+.axis-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.axis-strip dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.axis-strip dd {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--ink-muted);
+}
+
+/* Colophon */
+
+.colophon {
+  margin-top: var(--space-section);
+  padding: var(--space-6) 0 var(--space-12);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
