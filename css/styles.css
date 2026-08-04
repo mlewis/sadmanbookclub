@@ -191,7 +191,8 @@ a:focus-visible, :focus-visible {
   text-decoration-color: var(--rule-strong);
 }
 
-.standings tbody tr:hover .standings__link { text-decoration-color: var(--alarm); }
+/* Hover deliberately does NOT use --alarm: red means premise violation or SMQ, nothing else. */
+.standings tbody tr:hover .standings__link { text-decoration-color: var(--ink); }
 
 .standings__author {
   display: block;
