@@ -955,7 +955,8 @@ Append to `css/styles.css`:
   text-decoration-color: var(--rule-strong);
 }
 
-.standings tbody tr:hover .standings__link { text-decoration-color: var(--alarm); }
+/* Hover deliberately does NOT use --alarm: red means premise violation or SMQ, nothing else. */
+.standings tbody tr:hover .standings__link { text-decoration-color: var(--ink); }
 
 .standings__author {
   display: block;
@@ -1458,10 +1459,12 @@ Append to `css/styles.css`:
   stroke-linejoin: round;
 }
 
+/* Hover deliberately does NOT use --alarm: red means premise violation or SMQ, nothing else. */
 .radar:hover .radar__shape, .radar:focus-visible .radar__shape {
-  fill: var(--alarm);
-  fill-opacity: 0.18;
-  stroke: var(--alarm);
+  fill: var(--ink);
+  fill-opacity: 0.3;
+  stroke: var(--ink);
+  stroke-width: 2.5;
 }
 
 .radar__caption { margin: var(--space-3) 0 0; }
