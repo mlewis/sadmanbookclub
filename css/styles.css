@@ -202,7 +202,9 @@ a:focus-visible, :focus-visible {
   color: var(--ink-muted);
 }
 
-.standings .smq { color: var(--alarm); font-size: var(--text-lg); }
+/* Every SMQ figure is red wherever it appears; the standings adds its own sizing. */
+.smq { color: var(--alarm); }
+.standings .smq { font-size: var(--text-lg); }
 
 .bar { min-width: 6rem; height: 0.5rem; background: var(--paper-sunk); }
 
