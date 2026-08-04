@@ -222,6 +222,26 @@
     }));
   }
 
+  function wireReveal() {
+    const targets = document.querySelectorAll('.section');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+
+    targets.forEach((target) => observer.observe(target));
+  }
+
   renderMeta();
   renderPending();
   renderStandings();
@@ -229,4 +249,5 @@
   renderRadars();
   renderAdherence();
   renderMethodology();
+  wireReveal();
 })();

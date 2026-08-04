@@ -400,3 +400,27 @@ a:focus-visible, :focus-visible {
 .not-found { max-width: var(--measure); padding: var(--space-12) 0; }
 
 .radar-figure { display: block; width: 100%; max-width: 9rem; height: auto; margin-bottom: var(--space-4); }
+
+/* The Field is the page's dominant figure: let its chart outgrow the default .chart cap.
+   Bounded by 100% so it can never cause horizontal page overflow. */
+.section--bleed .chart { max-width: min(38rem, 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bar__fill { transform: scaleX(1); }
+  .chart__point { opacity: 1; }
+}
+
+@media (max-width: 40rem) {
+  body { padding: 0 var(--space-4); }
+  .masthead, .filing { padding-top: var(--space-8); }
+  .standings th, .standings td { padding-right: var(--space-3); }
+  .axis-table .note { max-width: none; }
+  .record-nav { flex-direction: column; }
+}
