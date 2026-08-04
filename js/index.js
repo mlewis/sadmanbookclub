@@ -133,8 +133,56 @@
     }
   }
 
+  function renderRadars() {
+    const mount = document.getElementById('radars');
+    if (!mount) return;
+
+    const o = CHARTS.RADAR;
+    const count = SMQ.AXES.length;
+
+    const web = [1, 0.66, 0.33].map((scale) => {
+      const ring = SMQ.AXES.map((axis, index) => {
+        const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
+        const radius = o.radius * scale;
+        const x = Math.round((o.cx + Math.cos(angle) * radius) * 100) / 100;
+        const y = Math.round((o.cy + Math.sin(angle) * radius) * 100) / 100;
+        return `${x},${y}`;
+      }).join(' ');
+      return `<polygon class="radar__web" points="${ring}"/>`;
+    }).join('');
+
+    const spokes = SMQ.AXES.map((axis, index) => {
+      const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
+      const x = Math.round((o.cx + Math.cos(angle) * o.radius) * 100) / 100;
+      const y = Math.round((o.cy + Math.sin(angle) * o.radius) * 100) / 100;
+      return `<line class="radar__spoke" x1="${o.cx}" y1="${o.cy}" x2="${x}" y2="${y}"/>`;
+    }).join('');
+
+    mount.replaceChildren(...ranked.map((book) => {
+      const link = el('a', 'radar');
+      link.href = `book.html?id=${encodeURIComponent(book.slug)}`;
+
+      const shape = CHARTS.polygonPoints(CHARTS.radarPoints(book.scores));
+      const figure = document.createElement('div');
+      figure.innerHTML =
+        `<svg viewBox="0 0 ${o.size} ${o.size}" role="img" aria-hidden="true" focusable="false">` +
+        web + spokes + `<polygon class="radar__shape" points="${shape}"/>` +
+        '</svg>';
+      link.append(figure.firstChild);
+
+      const caption = el('p', 'radar__caption');
+      caption.append(
+        el('span', 'radar__name', book.title),
+        el('span', 'radar__smq', `SMQ ${book.smq}`),
+      );
+      link.append(caption);
+      return link;
+    }));
+  }
+
   renderMeta();
   renderPending();
   renderStandings();
   renderScatter();
+  renderRadars();
 })();

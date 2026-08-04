@@ -276,3 +276,51 @@ a:focus-visible, :focus-visible {
 }
 
 .rail__alert { color: var(--ink); border-left: 2px solid var(--rule-strong); padding-left: var(--space-3); }
+
+.section__note {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.radars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-8);
+}
+
+.radar { display: block; text-decoration: none; }
+
+.radar svg { display: block; width: 100%; height: auto; max-width: 11rem; }
+
+.radar__web { fill: none; stroke: var(--rule); stroke-width: 1; }
+.radar__spoke { stroke: var(--rule); stroke-width: 1; }
+
+.radar__shape {
+  fill: var(--ink);
+  fill-opacity: 0.14;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* Hover deliberately does NOT use --alarm: red means premise violation or SMQ, nothing else. */
+.radar:hover .radar__shape, .radar:focus-visible .radar__shape {
+  fill: var(--ink);
+  fill-opacity: 0.3;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.radar__caption { margin: var(--space-3) 0 0; }
+.radar__name { display: block; letter-spacing: -0.015em; }
+
+.radar__smq {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
